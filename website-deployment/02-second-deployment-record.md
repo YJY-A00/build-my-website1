@@ -125,6 +125,9 @@ readlink -f "$(command -v go)"
 
 # 下载后先核对 SHA256：将结果与 Go 官方下载页公布的校验值比较
 sha256sum go1.23.4.linux-amd64.tar.gz
+# 将官方公布的校验值填入下面变量（不要直接信任下载文件自身提供的校验值）
+# EXPECTED_SHA256='官方公布的完整校验值'
+# echo "$EXPECTED_SHA256  go1.23.4.linux-amd64.tar.gz" | sha256sum -c -
 
 # 解压到 /usr/local
 sudo tar -C /usr/local -xzf go1.23.4.linux-amd64.tar.gz
