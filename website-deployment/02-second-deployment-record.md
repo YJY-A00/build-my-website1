@@ -223,7 +223,7 @@ sudo chmod 600 /etc/myapp/myapp.env
 sudoedit /etc/myapp/myapp.env
 ```
 
-文件内容示例（不要把真实值写入仓库或截图）：
+文件内容示例（不要把真实值写入仓库或截图）。Systemd 的 EnvironmentFile 不是 Shell 脚本，含空格、引号、反斜杠等特殊字符的值应遵循 systemd 环境文件语法；配置后检查服务日志，确认应用正确读取变量：
 
 ```ini
 DB_USER=myapp
