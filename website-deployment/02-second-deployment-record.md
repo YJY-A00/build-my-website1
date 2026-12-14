@@ -129,6 +129,12 @@ sha256sum go1.23.4.linux-amd64.tar.gz
 # EXPECTED_SHA256='官方公布的完整校验值'
 # echo "$EXPECTED_SHA256  go1.23.4.linux-amd64.tar.gz" | sha256sum -c -
 
+# 防止解压到已有的 /usr/local/go 目录并与旧文件混合
+if [ -e /usr/local/go ]; then
+  echo "/usr/local/go 已存在，请先核对并备份/移走旧安装后再继续。"
+  exit 1
+fi
+
 # 解压到 /usr/local
 sudo tar -C /usr/local -xzf go1.23.4.linux-amd64.tar.gz
 
