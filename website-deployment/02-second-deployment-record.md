@@ -285,7 +285,22 @@ sudo systemctl start myapp
 sudo systemctl status myapp
 ```
 
-**验证方式：** 查看服务状态，确认出现 `active (running)`。如果启动失败，可使用以下命令查看服务日志：
+**验证方式：** 查看服务状态，确认出现 `active (running)`。状态为 running 只说明进程处于运行状态，还需要检查端口监听和实际 HTTP 请求：
+
+```bash
+# 查看相关端口的监听情况；8080 应按 Go 程序实际配置调整
+sudo ss -lntp | grep -E ':(80|443|8080)([[:space:]]|$)'
+
+# 将路径替换为项目真实存在的健康检查接口或 API 路径
+curl -i http://127.0.0.1:8080/实际健康检查路径
+
+# 再通过 Nginx 本机入口测试；替换域名和真实 API 路径
+curl -i -H 'Host: yourdomain.com' http://127.0.0.1/实际API路径
+```
+
+第一条 HTTP 请求用于区分 Go 服务本身是否可响应，第二条用于检查 Nginx 到 Go 的代理链路。若项目没有健康检查接口，应选用一个不会产生数据修改的只读 API；不要把示例路径原样当作真实接口。返回 404 时，优先核对路由和 `/api/` 前缀；连接拒绝则检查 Go 进程、监听地址和端口。
+
+如果启动失败，可使用以下命令查看服务日志：
 
 ```bash
 sudo journalctl -u myapp -n 100 --no-pager
